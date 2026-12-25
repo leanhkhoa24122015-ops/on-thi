@@ -1,0 +1,949 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#635bdb">
+    <meta name="description" content="StudyHub 6 - Hệ thống ôn tập và luyện đề dành cho học sinh lớp 6.">
+    <title>StudyHub 6 - Học tập thông minh</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="header">
+        <div class="header-inner">
+
+            <a href="#home" class="logo" aria-label="StudyHub 6 - Trang chủ">
+                <span class="logo-icon">S</span>
+                <span class="logo-text">StudyHub <b>6</b></span>
+            </a>
+
+            <nav class="main-nav" aria-label="Điều hướng chính">
+                <a href="#home" class="nav-link active" data-page="home">Trang chủ</a>
+                <a href="#subjects" class="nav-link" data-page="subjects">Môn học</a>
+                <a href="#practice" class="nav-link" data-page="practice">Ôn tập</a>
+                <a href="#exam" class="nav-link" data-page="exam">Luyện đề</a>
+                <a href="#progress" class="nav-link" data-page="progress">Kết quả</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="icon-button" id="themeToggle" type="button" aria-label="Đổi giao diện">
+                    ◐
+                </button>
+                <button class="menu-button" id="menuToggle" type="button" aria-label="Mở menu">
+                    ☰
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- ================= MAIN ================= -->
+    <main class="container">
+
+        <!-- ================= HOME ================= -->
+        <section id="home" class="page active">
+
+            <div class="hero">
+                <div class="hero-content">
+                    <span class="eyebrow">✦ LEARN SMARTER EVERY DAY</span>
+
+                    <h1>
+                        Chinh phục kiến thức
+                        <span>lớp 6</span>
+                    </h1>
+
+                    <p>
+                        Học tập, ôn luyện và kiểm tra kiến thức của bạn
+                        với StudyHub 6.
+                    </p>
+
+                    <div class="hero-actions">
+                        <button class="primary-button" type="button" data-go="practice">
+                            Bắt đầu ôn tập →
+                        </button>
+
+                        <button class="secondary-button" type="button" data-go="exam">
+                            Tạo đề kiểm tra
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="hero-illustration">
+                        <div class="book">📚</div>
+                        <div class="pencil">✏️</div>
+                        <div class="star star-one">✦</div>
+                        <div class="star star-two">✧</div>
+                        <div class="star star-three">✦</div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Thống kê nhanh -->
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon purple">📖</div>
+                    <div>
+                        <span class="stat-label">Môn học</span>
+                        <strong id="totalSubjects">4</strong>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon blue">❓</div>
+                    <div>
+                        <span class="stat-label">Câu đã làm</span>
+                        <strong id="totalAnswered">0</strong>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <div>
+                        <span class="stat-label">Câu đúng</span>
+                        <strong id="totalCorrect">0</strong>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange">🏆</div>
+                    <div>
+                        <span class="stat-label">Điểm trung bình</span>
+                        <strong id="averageScore">0</strong>
+                    </div>
+                </article>
+
+            </div>
+
+
+            <!-- Môn học nổi bật -->
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">YOUR SUBJECTS</span>
+                    <h2>Môn học của bạn</h2>
+                    <p>Chọn một môn để bắt đầu học tập.</p>
+                </div>
+
+                <button class="text-button" type="button" data-go="subjects">
+                    Xem tất cả →
+                </button>
+            </div>
+
+            <div class="subject-grid">
+
+                <article class="subject-card biology-card">
+                    <div class="subject-icon">🧬</div>
+                    <span class="subject-tag">KHTN</span>
+                    <h3>Sinh học</h3>
+                    <p>Khám phá thế giới sinh vật và sự sống.</p>
+                    <button class="card-button" type="button" data-subject="biology">
+                        Học ngay →
+                    </button>
+                </article>
+
+                <article class="subject-card physics-card">
+                    <div class="subject-icon">⚛️</div>
+                    <span class="subject-tag">KHTN</span>
+                    <h3>Vật lí</h3>
+                    <p>Tìm hiểu các hiện tượng vật lí xung quanh.</p>
+                    <button class="card-button" type="button" data-subject="physics">
+                        Học ngay →
+                    </button>
+                </article>
+
+                <article class="subject-card chemistry-card">
+                    <div class="subject-icon">🧪</div>
+                    <span class="subject-tag">KHTN</span>
+                    <h3>Hóa học</h3>
+                    <p>Khám phá chất và những biến đổi của chất.</p>
+                    <button class="card-button" type="button" data-subject="chemistry">
+                        Học ngay →
+                    </button>
+                </article>
+
+                <article class="subject-card history-card">
+                    <div class="subject-icon">🏛️</div>
+                    <span class="subject-tag">LỊCH SỬ</span>
+                    <h3>Lịch sử</h3>
+                    <p>Khám phá những nền văn minh trong quá khứ.</p>
+                    <button class="card-button" type="button" data-subject="history">
+                        Học ngay →
+                    </button>
+                </article>
+
+            </div>
+
+
+            <!-- Lối tắt -->
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">QUICK ACCESS</span>
+                    <h2>Học tập nhanh</h2>
+                    <p>Truy cập các công cụ học tập.</p>
+                </div>
+            </div>
+
+            <div class="quick-grid">
+
+                <button class="quick-card" type="button" data-go="practice">
+                    <span>📝</span>
+                    <div>
+                        <strong>Ôn tập kiến thức</strong>
+                        <small>Làm từng câu và xem giải thích.</small>
+                    </div>
+                    <span class="quick-arrow">→</span>
+                </button>
+
+                <button class="quick-card" type="button" data-go="exam">
+                    <span>⏱️</span>
+                    <div>
+                        <strong>Tạo đề tự chọn</strong>
+                        <small>Tùy chỉnh đề kiểm tra theo ý muốn.</small>
+                    </div>
+                    <span class="quick-arrow">→</span>
+                </button>
+
+                <button class="quick-card" type="button" data-go="essay">
+                    <span>🤖</span>
+                    <div>
+                        <strong>AI hỗ trợ tự luận</strong>
+                        <small>Nhận xét và góp ý bài làm.</small>
+                    </div>
+                    <span class="quick-arrow">→</span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SUBJECTS ================= -->
+        <section id="subjects" class="page">
+
+            <div class="page-heading">
+                <span class="section-eyebrow">SUBJECT LIBRARY</span>
+                <h1>Thư viện môn học</h1>
+                <p>Chọn môn học bạn muốn ôn tập.</p>
+            </div>
+
+            <div class="subject-grid">
+
+                <article class="subject-card biology-card">
+                    <div class="subject-icon">🧬</div>
+                    <span class="subject-tag">KHOA HỌC TỰ NHIÊN</span>
+                    <h3>Sinh học</h3>
+                    <p>Kiến thức sinh vật, tế bào và thế giới sống.</p>
+                    <button class="card-button" data-subject="biology" type="button">Vào học →</button>
+                </article>
+
+                <article class="subject-card physics-card">
+                    <div class="subject-icon">⚛️</div>
+                    <span class="subject-tag">KHOA HỌC TỰ NHIÊN</span>
+                    <h3>Vật lí</h3>
+                    <p>Kiến thức và hiện tượng vật lí.</p>
+                    <button class="card-button" data-subject="physics" type="button">Vào học →</button>
+                </article>
+
+                <article class="subject-card chemistry-card">
+                    <div class="subject-icon">🧪</div>
+                    <span class="subject-tag">KHOA HỌC TỰ NHIÊN</span>
+                    <h3>Hóa học</h3>
+                    <p>Chất, hỗn hợp và sự biến đổi của chất.</p>
+                    <button class="card-button" data-subject="chemistry" type="button">Vào học →</button>
+                </article>
+
+                <article class="subject-card history-card">
+                    <div class="subject-icon">🏛️</div>
+                    <span class="subject-tag">LỊCH SỬ</span>
+                    <h3>Lịch sử</h3>
+                    <p>Lịch sử thế giới và các nền văn minh cổ đại.</p>
+                    <button class="card-button" data-subject="history" type="button">Vào học →</button>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PRACTICE ================= -->
+        <section id="practice" class="page">
+
+            <div class="page-heading">
+                <span class="section-eyebrow">PRACTICE CENTER</span>
+                <h1>Trung tâm ôn tập</h1>
+                <p>Luyện tập theo môn học và dạng câu hỏi.</p>
+            </div>
+
+            <div class="practice-toolbar">
+
+                <div class="form-group">
+                    <label for="practiceSubject">Chọn môn học</label>
+                    <select id="practiceSubject">
+                        <option value="biology">Sinh học</option>
+                        <option value="physics">Vật lí</option>
+                        <option value="chemistry">Hóa học</option>
+                        <option value="history">Lịch sử</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="practiceType">Dạng bài</label>
+                    <select id="practiceType">
+                        <option value="all">Tất cả câu hỏi</option>
+                        <option value="mcq">Trắc nghiệm</option>
+                        <option value="truefalse">Đúng / Sai</option>
+                        <option value="short">Trả lời ngắn</option>
+                        <option value="essay">Tự luận</option>
+                    </select>
+                </div>
+
+                <button class="primary-button" id="loadPractice" type="button">
+                    Bắt đầu ôn tập
+                </button>
+
+            </div>
+
+
+            <div class="practice-layout">
+
+                <aside class="practice-sidebar">
+                    <h3>Nội dung ôn tập</h3>
+
+                    <button class="topic-button active" type="button" data-topic="all">
+                        Tất cả kiến thức
+                    </button>
+
+                    <button class="topic-button" type="button" data-topic="basic">
+                        Kiến thức cơ bản
+                    </button>
+
+                    <button class="topic-button" type="button" data-topic="advanced">
+                        Kiến thức nâng cao
+                    </button>
+
+                    <div class="sidebar-note">
+                        💡 Hãy đọc kĩ câu hỏi trước khi trả lời.
+                    </div>
+                </aside>
+
+
+                <div class="question-area">
+
+                    <div class="question-topbar">
+                        <span id="practiceCounter">Chưa bắt đầu</span>
+                        <span id="practiceSubjectLabel">Sinh học</span>
+                    </div>
+
+                    <div id="practiceEmpty" class="empty-state">
+                        <div class="empty-icon">📚</div>
+                        <h3>Sẵn sàng ôn tập?</h3>
+                        <p>Chọn môn học và nhấn “Bắt đầu ôn tập”.</p>
+                    </div>
+
+                    <div id="practiceQuestion" class="question-card" hidden>
+
+                        <div class="question-meta">
+                            <span id="practiceQuestionType">TRẮC NGHIỆM</span>
+                            <span id="practiceDifficulty">CƠ BẢN</span>
+                        </div>
+
+                        <h2 id="practiceQuestionText">Nội dung câu hỏi</h2>
+
+                        <div id="practiceOptions" class="answer-options">
+                            <!-- JavaScript hiển thị lựa chọn -->
+                        </div>
+
+                        <div id="practiceInputArea" class="answer-input-area" hidden>
+                            <textarea
+                                id="practiceTextAnswer"
+                                rows="5"
+                                placeholder="Nhập câu trả lời của bạn..."
+                            ></textarea>
+                        </div>
+
+                        <div class="question-actions">
+                            <button class="secondary-button" id="practicePrevious" type="button">
+                                ← Câu trước
+                            </button>
+
+                            <button class="primary-button" id="practiceAnswer" type="button">
+                                Trả lời
+                            </button>
+
+                            <button class="secondary-button" id="practiceNext" type="button">
+                                Câu tiếp →
+                            </button>
+                        </div>
+
+                        <div id="practiceFeedback" class="feedback-box" hidden>
+                            <!-- Đáp án và giải thích chỉ hiện sau khi trả lời -->
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= EXAM BUILDER ================= -->
+        <section id="exam" class="page">
+
+            <div class="page-heading">
+                <span class="section-eyebrow">CUSTOM EXAM</span>
+                <h1>Tạo đề kiểm tra</h1>
+                <p>Tự thiết kế đề kiểm tra phù hợp với mục tiêu học tập.</p>
+            </div>
+
+
+            <div class="exam-builder">
+
+                <div class="exam-builder-heading">
+                    <div class="exam-builder-icon">⚙️</div>
+                    <div>
+                        <h2>Cài đặt đề thi</h2>
+                        <p>Tùy chỉnh các thông số trước khi bắt đầu.</p>
+                    </div>
+                </div>
+
+
+                <div class="settings-grid">
+
+                    <div class="form-group">
+                        <label for="examSubject">Môn học</label>
+                        <select id="examSubject">
+                            <option value="biology">Sinh học</option>
+                            <option value="physics">Vật lí</option>
+                            <option value="chemistry">Hóa học</option>
+                            <option value="history">Lịch sử</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="examDifficulty">Độ khó</label>
+                        <select id="examDifficulty">
+                            <option value="mixed">Hỗn hợp</option>
+                            <option value="easy">Dễ</option>
+                            <option value="medium">Trung bình</option>
+                            <option value="hard">Khó</option>
+                            <option value="expert">Nâng cao</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="examQuestionCount">Tổng số câu</label>
+                        <input
+                            type="number"
+                            id="examQuestionCount"
+                            min="1"
+                            max="20"
+                            value="20"
+                        >
+                        <small>Tối đa 20 câu hỏi.</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="examDuration">Thời gian làm bài</label>
+                        <select id="examDuration">
+                            <option value="10">10 phút</option>
+                            <option value="15">15 phút</option>
+                            <option value="20" selected>20 phút</option>
+                            <option value="30">30 phút</option>
+                            <option value="45">45 phút</option>
+                            <option value="60">60 phút</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="mainQuestionCount">Số câu hỏi chính</label>
+                        <input
+                            type="number"
+                            id="mainQuestionCount"
+                            min="0"
+                            max="20"
+                            value="15"
+                        >
+                        <small>Câu hỏi lấy từ ngân hàng đề cương.</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="generatedQuestionCount">Số câu tự tạo</label>
+                        <input
+                            type="number"
+                            id="generatedQuestionCount"
+                            min="0"
+                            max="20"
+                            value="5"
+                        >
+                        <small>Câu hỏi bổ sung từ ngân hàng câu hỏi.</small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="examQuestionType">Loại câu hỏi</label>
+                        <select id="examQuestionType">
+                            <option value="all">Tất cả dạng câu</option>
+                            <option value="mcq">Trắc nghiệm</option>
+                            <option value="truefalse">Đúng / Sai</option>
+                            <option value="short">Trả lời ngắn</option>
+                            <option value="essay">Tự luận</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="examShuffle">Thứ tự câu hỏi</label>
+                        <select id="examShuffle">
+                            <option value="yes">Trộn ngẫu nhiên</option>
+                            <option value="no">Theo thứ tự</option>
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <div class="exam-summary">
+                    <div>
+                        <span>Tổng số câu dự kiến</span>
+                        <strong id="examTotalPreview">20 / 20</strong>
+                    </div>
+                    <div>
+                        <span>Thời gian</span>
+                        <strong id="examTimePreview">20 phút</strong>
+                    </div>
+                </div>
+
+
+                <div id="examConfigWarning" class="warning-message" hidden>
+                    Số câu hỏi chính và số câu tự tạo phải bằng tổng số câu.
+                </div>
+
+
+                <button class="primary-button full-button" id="createExam" type="button">
+                    ✨ Tạo đề kiểm tra
+                </button>
+
+            </div>
+
+
+            <!-- Khu vực làm bài -->
+            <div id="examWorkspace" class="exam-workspace" hidden>
+
+                <div class="exam-live-header">
+                    <div>
+                        <span class="section-eyebrow">EXAM IN PROGRESS</span>
+                        <h2 id="examTitle">Đề kiểm tra</h2>
+                        <p id="examDescription">Đang làm bài kiểm tra.</p>
+                    </div>
+
+                    <div class="timer-box">
+                        <span>⏱️ Thời gian còn lại</span>
+                        <strong id="examTimer">20:00</strong>
+                    </div>
+                </div>
+
+
+                <div class="exam-progress">
+                    <div class="progress-info">
+                        <span>Tiến độ làm bài</span>
+                        <span id="examProgressText">0 / 20</span>
+                    </div>
+                    <div class="progress-track">
+                        <div id="examProgressBar" class="progress-fill"></div>
+                    </div>
+                </div>
+
+
+                <div class="exam-question-card">
+
+                    <div class="question-meta">
+                        <span id="examQuestionNumber">CÂU 1</span>
+                        <span id="examQuestionOrigin">CÂU HỎI CHÍNH</span>
+                    </div>
+
+                    <h3 id="examQuestionText">Nội dung câu hỏi</h3>
+
+                    <div id="examOptions" class="answer-options">
+                        <!-- JavaScript hiển thị đáp án -->
+                    </div>
+
+                    <div id="examTextArea" hidden>
+                        <textarea
+                            id="examWrittenAnswer"
+                            rows="5"
+                            placeholder="Nhập câu trả lời..."
+                        ></textarea>
+                    </div>
+
+                    <div class="exam-navigation">
+                        <button class="secondary-button" id="examPrevious" type="button">
+                            ← Trước
+                        </button>
+
+                        <button class="secondary-button" id="examNext" type="button">
+                            Tiếp theo →
+                        </button>
+
+                        <button class="primary-button" id="submitExam" type="button">
+                            Nộp bài
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <div class="question-navigation">
+                    <h3>Danh sách câu hỏi</h3>
+                    <div id="examQuestionNumbers" class="question-number-grid">
+                        <!-- JavaScript tạo số thứ tự -->
+                    </div>
+                    <small>Nhấn vào số câu để chuyển đến câu tương ứng.</small>
+                </div>
+
+            </div>
+
+
+            <!-- Kết quả đề -->
+            <div id="examResult" class="exam-result" hidden>
+
+                <div class="result-icon">🏆</div>
+                <span class="section-eyebrow">EXAM COMPLETED</span>
+                <h2>Hoàn thành bài kiểm tra!</h2>
+
+                <div class="result-score">
+                    <strong id="examScore">0</strong>
+                    <span>/ 10 điểm</span>
+                </div>
+
+                <div class="result-stats">
+                    <div>
+                        <strong id="examCorrectCount">0</strong>
+                        <span>Câu đúng</span>
+                    </div>
+                    <div>
+                        <strong id="examWrongCount">0</strong>
+                        <span>Câu sai</span>
+                    </div>
+                    <div>
+                        <strong id="examUnansweredCount">0</strong>
+                        <span>Chưa trả lời</span>
+                    </div>
+                </div>
+
+                <div id="examReview" class="exam-review">
+                    <!-- JavaScript hiển thị phần chữa đề -->
+                </div>
+
+                <div class="result-actions">
+                    <button class="primary-button" id="retryExam" type="button">
+                        Làm đề mới
+                    </button>
+                    <button class="secondary-button" type="button" data-go="home">
+                        Về trang chủ
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= ESSAY / AI ================= -->
+        <section id="essay" class="page">
+
+            <div class="page-heading">
+                <span class="section-eyebrow">AI LEARNING ASSISTANT</span>
+                <h1>Trợ lý tự luận AI</h1>
+                <p>Nhập bài làm để nhận nhận xét và gợi ý cải thiện.</p>
+            </div>
+
+
+            <div class="ai-notice">
+                <span class="ai-notice-icon">🤖</span>
+                <div>
+                    <strong>Trợ lý học tập thông minh</strong>
+                    <p>AI có thể hỗ trợ nhận xét bài làm, chỉ ra điểm tốt và gợi ý phần cần bổ sung.</p>
+                </div>
+            </div>
+
+
+            <div class="essay-layout">
+
+                <div class="essay-form">
+
+                    <div class="form-group">
+                        <label for="essaySubject">Môn học</label>
+                        <select id="essaySubject">
+                            <option value="biology">Sinh học</option>
+                            <option value="physics">Vật lí</option>
+                            <option value="chemistry">Hóa học</option>
+                            <option value="history">Lịch sử</option>
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="essayQuestion">Đề bài</label>
+                        <textarea
+                            id="essayQuestion"
+                            rows="4"
+                            placeholder="Nhập đề bài tự luận..."
+                        ></textarea>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="essayAnswer">Bài làm của bạn</label>
+                        <textarea
+                            id="essayAnswer"
+                            rows="10"
+                            placeholder="Nhập bài làm của bạn tại đây..."
+                        ></textarea>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="essayReference">Đáp án hoặc tiêu chí chấm (nếu có)</label>
+                        <textarea
+                            id="essayReference"
+                            rows="4"
+                            placeholder="Nhập đáp án tham khảo hoặc tiêu chí chấm..."
+                        ></textarea>
+                    </div>
+
+
+                    <button class="primary-button full-button" id="gradeEssay" type="button">
+                        🤖 Gửi bài để nhận xét
+                    </button>
+
+                    <p class="form-note">
+                        Kết quả AI chỉ mang tính tham khảo, không thay thế điểm số chính thức của giáo viên.
+                    </p>
+
+                </div>
+
+
+                <aside class="essay-result-panel">
+
+                    <div class="result-panel-heading">
+                        <span>✨</span>
+                        <div>
+                            <h3>Nhận xét bài làm</h3>
+                            <p>Kết quả sẽ xuất hiện tại đây.</p>
+                        </div>
+                    </div>
+
+                    <div id="aiLoading" class="ai-loading" hidden>
+                        <div class="loading-spinner"></div>
+                        <p>Đang phân tích bài làm...</p>
+                    </div>
+
+                    <div id="aiResult" class="ai-result" hidden>
+                        <!-- Kết quả AI -->
+                    </div>
+
+                    <div id="aiEmpty" class="empty-state">
+                        <div class="empty-icon">💡</div>
+                        <h3>Chưa có kết quả</h3>
+                        <p>Hãy nhập đề bài và bài làm để bắt đầu.</p>
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PROGRESS ================= -->
+        <section id="progress" class="page">
+
+            <div class="page-heading">
+                <span class="section-eyebrow">LEARNING ANALYTICS</span>
+                <h1>Kết quả học tập</h1>
+                <p>Theo dõi quá trình luyện tập của bạn.</p>
+            </div>
+
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon blue">📝</div>
+                    <div>
+                        <span class="stat-label">Tổng câu đã làm</span>
+                        <strong id="progressAnswered">0</strong>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <div>
+                        <span class="stat-label">Tổng câu đúng</span>
+                        <strong id="progressCorrect">0</strong>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange">🎯</div>
+                    <div>
+                        <span class="stat-label">Tỉ lệ chính xác</span>
+                        <strong id="progressAccuracy">0%</strong>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon purple">🏆</div>
+                    <div>
+                        <span class="stat-label">Số đề hoàn thành</span>
+                        <strong id="progressExams">0</strong>
+                    </div>
+                </article>
+
+            </div>
+
+
+            <div class="progress-detail-card">
+                <h2>Tiến độ theo môn học</h2>
+                <p>Thống kê kết quả luyện tập của từng môn.</p>
+
+                <div id="subjectProgressList">
+                    <div class="subject-progress-item">
+                        <div class="subject-progress-heading">
+                            <strong>🧬 Sinh học</strong>
+                            <span id="biologyProgressText">0%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div id="biologyProgressBar" class="progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="subject-progress-item">
+                        <div class="subject-progress-heading">
+                            <strong>⚛️ Vật lí</strong>
+                            <span id="physicsProgressText">0%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div id="physicsProgressBar" class="progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="subject-progress-item">
+                        <div class="subject-progress-heading">
+                            <strong>🧪 Hóa học</strong>
+                            <span id="chemistryProgressText">0%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div id="chemistryProgressBar" class="progress-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="subject-progress-item">
+                        <div class="subject-progress-heading">
+                            <strong>🏛️ Lịch sử</strong>
+                            <span id="historyProgressText">0%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div id="historyProgressBar" class="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="history-card">
+                <h2>Lịch sử làm bài</h2>
+                <div id="examHistory">
+                    <div class="empty-state">
+                        <div class="empty-icon">📊</div>
+                        <h3>Chưa có dữ liệu</h3>
+                        <p>Hoàn thành một đề kiểm tra để xem lịch sử tại đây.</p>
+                    </div>
+                </div>
+            </div>
+
+
+            <button class="secondary-button" id="resetProgress" type="button">
+                Xóa dữ liệu tiến độ
+            </button>
+
+        </section>
+
+
+        <!-- ================= NOT FOUND ================= -->
+        <section id="notFound" class="page">
+            <div class="empty-state">
+                <div class="empty-icon">🔍</div>
+                <h2>Không tìm thấy trang</h2>
+                <p>Trang bạn đang tìm kiếm không tồn tại.</p>
+                <button class="primary-button" type="button" data-go="home">
+                    Về trang chủ
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="footer-inner">
+
+            <div class="footer-brand">
+                <div class="logo">
+                    <span class="logo-icon">S</span>
+                    <span class="logo-text">StudyHub <b>6</b></span>
+                </div>
+                <p>Học tập thông minh - Tiến bộ mỗi ngày.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#home">Trang chủ</a>
+                <a href="#subjects">Môn học</a>
+                <a href="#practice">Ôn tập</a>
+                <a href="#exam">Luyện đề</a>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 StudyHub 6. Website hỗ trợ học tập lớp 6.</p>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <!-- ================= NOTIFICATION ================= -->
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+        <span id="toastMessage"></span>
+    </div>
+
+
+    <!-- ================= SCRIPTS ================= -->
+    <!-- Ngân hàng câu hỏi phải được tải trước script.js -->
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
