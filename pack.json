@@ -1,0 +1,13 @@
+
+{
+  "name": "studyhub-6",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node -e \"console.log('StudyHub 6 API is deployed on Vercel')\""
+  }
+}
