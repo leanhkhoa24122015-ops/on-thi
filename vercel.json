@@ -1,0 +1,8 @@
+
+{
+  "functions": {
+    "api/grade.js": {
+      "maxDuration": 30
+    }
+  }
+}
